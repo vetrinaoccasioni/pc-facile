@@ -1,0 +1,315 @@
+/* PC Facile Bisesi Gianluca — stile condiviso.
+   Pubblico: persone poco esperte → caratteri grandi, testi semplici,
+   pulsanti ben visibili, tutto centrato. */
+:root {
+  --blu: #1f4e79;
+  --blu-scuro: #163a5c;
+  --blu-chiaro: #2f6db3;
+  --grigio: #4d565e;
+  --grigio-chiaro: #e8edf2;
+  --accento: #4f46e5;
+  --accento-scuro: #3730a3;
+  --testo: #1d2329;
+  --sfondo: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; }
+
+body {
+  margin: 0;
+  font-family: "Nunito", "Segoe UI", Arial, Helvetica, sans-serif;
+  color: var(--testo);
+  background: var(--sfondo);
+  line-height: 1.65;
+  font-size: 1.05rem;
+}
+
+header {
+  background: var(--blu);
+  color: #fff;
+  padding: 1.2rem 1rem;
+  text-align: center;
+}
+
+header .nome-sito {
+  font-size: 1.7rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+header .sottotitolo {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 1.05rem;
+  opacity: 0.92;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  justify-content: center;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+nav a:hover { text-decoration: underline; }
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 2rem;
+}
+
+h1 { color: var(--blu); font-size: 2rem; margin-top: 0.4rem; line-height: 1.25; }
+h2 { color: var(--blu); font-size: 1.45rem; margin-top: 2.2rem; line-height: 1.3; }
+
+a { color: var(--blu-chiaro); }
+
+/* CENTRATURA GENERALE — regola di Gianluca del 24/12/2026 */
+h1, h2, h3, h4 { text-align: center; }
+section p, .section-lead, .lead { text-align: center; }
+ul, ol { list-style-position: inside; }
+
+.pulsante {
+  display: inline-block;
+  background: var(--accento);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 0.85rem 1.6rem;
+  border: none;
+  border-radius: 10px;
+  margin: 0.5rem 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.pulsante:hover { opacity: 0.92; }
+.pulsante:disabled { opacity: 0.5; cursor: wait; }
+
+.pulsante-secondario { background: var(--blu-chiaro); }
+.pulsante-whatsapp { background: #25d366; }
+
+.nota { font-size: 0.95rem; color: var(--grigio); }
+
+footer {
+  background: var(--blu);
+  color: #fff;
+  padding: 1.4rem 1rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+footer a { color: #ffd9ae; }
+
+@media (max-width: 600px) {
+  header .nome-sito { font-size: 1.4rem; }
+  h1 { font-size: 1.6rem; }
+  nav ul { gap: 0.3rem 1rem; }
+}
+
+/* === Portale guide === */
+.banner-gratuito {
+  background: #fff8ec;
+  border: 2px solid #f0dcb4;
+  color: #7a5410;
+  border-radius: 12px;
+  padding: 1rem;
+  font-weight: 800;
+  text-align: center;
+  font-size: 1.1rem;
+  margin: 1rem 0;
+}
+
+.blocco-registrazione {
+  border: 3px solid var(--accento);
+  border-radius: 14px;
+  background: #eef2ff;
+  padding: 1.6rem 1rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.blocco-registrazione .blocco-titolo {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--blu);
+  margin: 0.2rem 0 0.6rem;
+}
+
+.riquadro-ricerca {
+  background: var(--grigio-chiaro);
+  border-radius: 14px;
+  padding: 1.6rem 1rem;
+  text-align: center;
+  margin: 1.4rem 0;
+}
+
+.riquadro-ricerca label {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--blu);
+  margin-bottom: 0.8rem;
+}
+
+.riquadro-ricerca input[type="search"] {
+  width: min(620px, 100%);
+  padding: 1rem 1.2rem;
+  font: inherit;
+  font-size: 1.2rem;
+  border: 3px solid var(--accento);
+  border-radius: 999px;
+  text-align: center;
+  background: #fff;
+}
+
+.griglia-categorie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.riquadro-categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: #fbfcfd;
+  border: 2px solid var(--grigio-chiaro);
+  border-top: 6px solid var(--accento);
+  border-radius: 12px;
+  padding: 1.1rem 0.8rem;
+  cursor: pointer;
+  font: inherit;
+  color: var(--testo);
+}
+
+.riquadro-categoria:hover { border-color: var(--accento); }
+.riquadro-categoria .cat-icona { font-size: 2rem; }
+.riquadro-categoria .cat-nome { font-weight: 900; font-size: 1.1rem; color: var(--blu); }
+.riquadro-categoria .cat-conteggio { color: var(--grigio); font-size: 0.95rem; }
+
+.griglia-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.scheda-guida {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--grigio-chiaro);
+  border-left: 6px solid var(--accento);
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fbfcfd;
+  text-decoration: none;
+  color: var(--testo);
+  text-align: left;
+}
+
+.scheda-guida:hover { border-color: var(--accento); }
+
+.scheda-evidenza { background: #eef2ff; border-left-color: var(--blu); }
+
+.scheda-icona { font-size: 1.9rem; flex: 0 0 auto; }
+
+.scheda-corpo { flex: 1 1 auto; min-width: 0; }
+
+.scheda-titolo {
+  display: block;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--blu-scuro);
+}
+
+.scheda-categoria {
+  display: block;
+  color: var(--grigio);
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+.btn-leggi-testo {
+  flex: 0 0 auto;
+  padding: 0.65rem 1.1rem;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.riquadro-aiuto {
+  border: 3px solid #f0dcb4;
+  border-radius: 14px;
+  background: #fff8ec;
+  padding: 1.6rem 1rem;
+  text-align: center;
+  margin: 2rem 0 1rem;
+}
+
+.riquadro-aiuto h2 { color: #7a5410; margin-top: 0; }
+
+/* === Account, registrazione e blocco guide === */
+.auth-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.auth-box {
+  border: 1px solid var(--grigio-chiaro);
+  border-radius: 10px;
+  padding: 1rem;
+  background: #fbfcfd;
+  text-align: left;
+}
+
+.auth-box label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.auth-box input,
+.auth-box select,
+.auth-box textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem;
+  border: 1px solid var(--grigio);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+}
+
+.auth-box .pulsante { border: none; cursor: pointer; font: inherit; margin-right: 0.4rem; }
+.auth-box .pulsante:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pulsante-google { background: var(--blu-chiaro); }
+
+.auth-msg {
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin: 1rem 0;
+}
+
+.auth-msg.ok { background: #e6f4ea; color: #1e6b34; border: 1px solid #1e6b34; }
+.auth-msg.errore { background: #fdecea; color: #a1271b; border: 1px solid #a1271b; }
